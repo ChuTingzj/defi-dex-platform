@@ -1,0 +1,71 @@
+type Pool @entity {
+  id: ID!
+  pid: Int!
+  stakingToken: Token!
+  allocPoint: BigInt!
+  totalStaked: BigInt!
+  lastRewardBlock: BigInt!
+  accRewardPerShare: BigInt!
+  createdAt: BigInt!
+  createdTxHash: Bytes!
+  harvests: [HarvestEvent!]! @derivedFrom(field: "pool")
+  dailyStats: [DailyPoolStats!]! @derivedFrom(field: "pool")
+}
+
+type Token @entity {
+  id: ID!
+  symbol: String!
+  name: String!
+  decimals: Int!
+}
+
+type User @entity {
+  id: ID!
+  harvests: [HarvestEvent!]! @derivedFrom(field: "user")
+}
+
+type UserStake @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  amount: BigInt!
+  rewardDebt: BigInt!
+  lastUpdatedAt: BigInt!
+}
+
+type HarvestEvent @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+  blockNumber: BigInt!
+}
+
+type DepositEvent @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type WithdrawEvent @entity {
+  id: ID!
+  pool: Pool!
+  user: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type DailyPoolStats @entity {
+  id: ID!
+  pool: Pool!
+  date: String!
+  tvl: BigInt!
+  dailyRewards: BigInt!
+  apr: BigDecimal!
+}
